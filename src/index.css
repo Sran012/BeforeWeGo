@@ -1,0 +1,231 @@
+@import url('https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@400;500;600&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Milky white and warm neutrals */
+    --background: 45 20% 98%;
+    --foreground: 220 10% 20%;
+
+    --card: 45 15% 97%;
+    --card-foreground: 220 10% 20%;
+
+    --popover: 45 15% 97%;
+    --popover-foreground: 220 10% 20%;
+
+    /* Warm gray primary */
+    --primary: 220 8% 35%;
+    --primary-foreground: 45 20% 98%;
+
+    --secondary: 45 10% 94%;
+    --secondary-foreground: 220 10% 30%;
+
+    --muted: 45 8% 92%;
+    --muted-foreground: 220 5% 55%;
+
+    --accent: 45 10% 90%;
+    --accent-foreground: 220 10% 25%;
+
+    --destructive: 0 60% 50%;
+    --destructive-foreground: 45 20% 98%;
+
+    --border: 45 10% 88%;
+    --input: 45 10% 88%;
+    --ring: 220 8% 45%;
+
+    --radius: 1rem;
+
+    /* Custom tokens */
+    --text-soft: 220 5% 55%;
+    --shadow-soft: 220 10% 70%;
+    --gradient-start: 260 30% 85%;
+    --gradient-mid: 200 25% 82%;
+    --gradient-end: 340 25% 88%;
+
+    /* Sidebar (keeping for compatibility) */
+    --sidebar-background: 45 15% 97%;
+    --sidebar-foreground: 220 10% 30%;
+    --sidebar-primary: 220 8% 35%;
+    --sidebar-primary-foreground: 45 20% 98%;
+    --sidebar-accent: 45 10% 94%;
+    --sidebar-accent-foreground: 220 10% 25%;
+    --sidebar-border: 45 10% 88%;
+    --sidebar-ring: 220 8% 45%;
+  }
+
+  .dark {
+    --background: 220 15% 8%;
+    --foreground: 45 10% 92%;
+
+    --card: 220 12% 12%;
+    --card-foreground: 45 10% 92%;
+
+    --popover: 220 12% 12%;
+    --popover-foreground: 45 10% 92%;
+
+    --primary: 45 10% 88%;
+    --primary-foreground: 220 15% 10%;
+
+    --secondary: 220 10% 18%;
+    --secondary-foreground: 45 10% 85%;
+
+    --muted: 220 10% 20%;
+    --muted-foreground: 220 5% 60%;
+
+    --accent: 220 10% 22%;
+    --accent-foreground: 45 10% 88%;
+
+    --destructive: 0 60% 45%;
+    --destructive-foreground: 45 10% 92%;
+
+    --border: 220 10% 20%;
+    --input: 220 10% 20%;
+    --ring: 220 8% 55%;
+
+    --text-soft: 220 5% 60%;
+    --shadow-soft: 220 10% 5%;
+    --gradient-start: 260 20% 25%;
+    --gradient-mid: 200 15% 22%;
+    --gradient-end: 340 15% 28%;
+
+    --sidebar-background: 220 12% 10%;
+    --sidebar-foreground: 45 10% 85%;
+    --sidebar-primary: 45 10% 88%;
+    --sidebar-primary-foreground: 220 15% 10%;
+    --sidebar-accent: 220 10% 18%;
+    --sidebar-accent-foreground: 45 10% 85%;
+    --sidebar-border: 220 10% 20%;
+    --sidebar-ring: 220 8% 55%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: 'Inter', sans-serif;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Crimson Pro', serif;
+    @apply font-medium tracking-tight;
+  }
+}
+
+@layer utilities {
+  .font-serif {
+    font-family: 'Crimson Pro', serif;
+  }
+
+  .font-sans {
+    font-family: 'Inter', sans-serif;
+  }
+
+  .shadow-soft {
+    box-shadow: inset 0 2px 4px 0 hsl(var(--shadow-soft) / 0.08);
+  }
+
+  .shadow-card {
+    box-shadow: 
+      0 1px 2px 0 hsl(var(--shadow-soft) / 0.05),
+      0 4px 12px 0 hsl(var(--shadow-soft) / 0.08);
+  }
+
+  .gradient-profile {
+    background: linear-gradient(
+      135deg,
+      hsl(var(--gradient-start)) 0%,
+      hsl(var(--gradient-mid)) 50%,
+      hsl(var(--gradient-end)) 100%
+    );
+  }
+
+  .text-balance {
+    text-wrap: balance;
+  }
+}
+
+/* Fade in animation */
+@keyframes fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fade-in-slow {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.animate-fade-in {
+  animation: fade-in 0.5s ease-out forwards;
+}
+
+.animate-fade-in-slow {
+  animation: fade-in-slow 0.8s ease-out forwards;
+}
+
+/* Stagger children animations */
+.stagger-children > * {
+  opacity: 0;
+  animation: fade-in 0.4s ease-out forwards;
+}
+
+.stagger-children > *:nth-child(1) { animation-delay: 0.05s; }
+.stagger-children > *:nth-child(2) { animation-delay: 0.1s; }
+.stagger-children > *:nth-child(3) { animation-delay: 0.15s; }
+.stagger-children > *:nth-child(4) { animation-delay: 0.2s; }
+.stagger-children > *:nth-child(5) { animation-delay: 0.25s; }
+.stagger-children > *:nth-child(6) { animation-delay: 0.3s; }
+.stagger-children > *:nth-child(7) { animation-delay: 0.35s; }
+.stagger-children > *:nth-child(8) { animation-delay: 0.4s; }
+.stagger-children > *:nth-child(9) { animation-delay: 0.45s; }
+.stagger-children > *:nth-child(10) { animation-delay: 0.5s; }
+
+/* Staggered grid for messages - 3-4-3-4 pattern */
+.staggered-grid {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: 1fr;
+}
+
+@media (min-width: 640px) {
+  .staggered-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 1024px) {
+  .staggered-grid {
+    grid-template-columns: repeat(12, 1fr);
+  }
+  
+  /* Row pattern: 3 items (4 cols each), then 4 items (3 cols each) */
+  .staggered-grid > *:nth-child(7n+1),
+  .staggered-grid > *:nth-child(7n+2),
+  .staggered-grid > *:nth-child(7n+3) {
+    grid-column: span 4;
+  }
+  
+  .staggered-grid > *:nth-child(7n+4),
+  .staggered-grid > *:nth-child(7n+5),
+  .staggered-grid > *:nth-child(7n+6),
+  .staggered-grid > *:nth-child(7n) {
+    grid-column: span 3;
+  }
+}
